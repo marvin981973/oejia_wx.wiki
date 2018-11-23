@@ -123,63 +123,63 @@ Then create a new virtual environment with the commands below:
 
 activate the virtual environment:
 
-source odoo12-venv/bin/activate
+`source odoo12-venv/bin/activate`
 
 Upgrade pip with the command and install the Wheel library:
 
-pip install --upgrade pip
+`pip install --upgrade pip`
 
-pip3 install pycrypto
+`pip3 install pycrypto`
 
-pip3 install wechatpy
+`pip3 install wechatpy`
 
-pip3 install wheel
+`pip3 install wheel`
 
 Run the following command to install all the required Python modules:
 
-pip3 install -r odoo12/requirements.txt
+`pip3 install -r odoo12/requirements.txt`
 
 When the installation is complete, you can deactivate the virtual environment and return to the root user with the commands:
 
-deactivate && exit
+`deactivate && exit`
 
-exit
+`exit`
 
 If you consider that you will use custom modules for your Odoo instance you should install them in a separate directory. Create a new directory and change the owner to odoo with the following commands:
 
-mkdir /opt/odoo/odoo12-custom-addons
+`mkdir /opt/odoo/odoo12-custom-addons`
 
-chown odoo: /opt/odoo/odoo12-custom-addons
+`chown odoo: /opt/odoo/odoo12-custom-addons`
 
 Next step is to create a configuration file for the Odoo.
 
-nano /etc/odoo.conf
+`nano /etc/odoo.conf`
 
 paste the following lines in the configuration file:
 
-\[options\]
+`\[options\]`
 
-; This is the password that allows database operations:
+`; This is the password that allows database operations:`
 
-admin\_passwd = master\_password
+`admin\_passwd = master\_password`
 
-db\_host = False
+`db\_host = False`
 
-db\_port = False
+`db\_port = False`
 
-db\_user = odoo
+`db\_user = odoo`
 
-db\_password = False
+`db\_password = False`
 
-addons\_path = /opt/odoo/odoo12/addons,/opt/odoo/odoo12-custom-addons
+`addons\_path = /opt/odoo/odoo12/addons,/opt/odoo/odoo12-custom-addons`
 
-; You can enable log file with uncommenting the next line
+`; You can enable log file with uncommenting the next line`
 
-; logfile = /var/log/odoo12/odoo.log
+`; logfile = /var/log/odoo12/odoo.log`
 
-; If you are using custom modules
+`; If you are using custom modules`
 
-; addons\_path = /opt/odoo/odoo12/addons,/opt/odoo/odoo12-custom-addons
+`; addons\_path = /opt/odoo/odoo12/addons,/opt/odoo/odoo12-custom-addons`
 
 Please do not forget to change the master\_password with a new strong password. You can generate one through the command line. Save and close the file.
 
@@ -190,75 +190,75 @@ In the next step, we will create a service unit file so we can run Odoo as a ser
 
 Open your text editor :
 
-nano /etc/systemd/system/odoo12.service
+`nano /etc/systemd/system/odoo12.service`
 
 and paste the configuration below:
 
-\[Unit\]
+`\[Unit\]`
 
-Description=Odoo12
+`Description=Odoo12`
 
-Requires=postgresql-9.6.service
+`Requires=postgresql-9.6.service`
 
-After=network.target postgresql-9.6.service
+`After=network.target postgresql-9.6.service`
 
-\[Service\]
+`\[Service\]`
 
-Type=simple
+`Type=simple`
 
-SyslogIdentifier=odoo12
+`SyslogIdentifier=odoo12`
 
-PermissionsStartOnly=true
+`PermissionsStartOnly=true`
 
-User=odoo
+`User=odoo`
 
-Group=odoo
+`Group=odoo`
 
-ExecStart=/usr/bin/scl enable rh-python35 -- /opt/odoo/odoo12-venv/bin/python3 /opt/odoo/odoo12/odoo-bin -c /etc/odoo.conf
+`ExecStart=/usr/bin/scl enable rh-python35 -- /opt/odoo/odoo12-venv/bin/python3 /opt/odoo/odoo12/odoo-bin -c /etc/odoo.conf`
 
-StandardOutput=journal+console
+`StandardOutput=journal+console`
 
-\[Install\]
+`\[Install\]`
 
-WantedBy=multi-user.target
+`WantedBy=multi-user.target`
 
 You need to reload the daemon so he can take the new unit that we created in systemd.
 
-systemctl daemon-reload
+`systemctl daemon-reload`
 
 Finally, we can start the Odoo instances with the command:
 
-systemctl start odoo12
+`systemctl start odoo12`
 
 To check the status for the Odoo service you can execute the following command:
 
-systemctl status odoo12
+`systemctl status odoo12`
 
 Sample output:
 
-● odoo12.service - Odoo12
+`● odoo12.service - Odoo12`
 
-Loaded: loaded (/etc/systemd/system/odoo12.service; disabled; vendor preset: disabled)
+`Loaded: loaded (/etc/systemd/system/odoo12.service; disabled; vendor preset: disabled)`
 
-Active: active (running) since Thu 2018-10-18 07:28:28 CDT; 6s ago
+`Active: active (running) since Thu 2018-10-18 07:28:28 CDT; 6s ago`
 
-Main PID: 24592 (scl)
+`Main PID: 24592 (scl)`
 
-CGroup: /system.slice/odoo12.service
+`CGroup: /system.slice/odoo12.service`
 
-├─24592 /usr/bin/scl enable rh-python35 -- /opt/odoo/odoo12-venv/bin/python3 /opt/odoo/odoo12/odoo-bin -c /etc/odoo.conf
+`├─24592 /usr/bin/scl enable rh-python35 -- /opt/odoo/odoo12-venv/bin/python3 /opt/odoo/odoo12/odoo-bin -c /etc/odoo.conf`
 
-├─24593 /bin/bash /var/tmp/scly7P6bo
+`├─24593 /bin/bash /var/tmp/scly7P6bo`
 
-└─24596 /opt/odoo/odoo12-venv/bin/python3 /opt/odoo/odoo12/odoo-bin -c /etc/odoo.conf
+`└─24596 /opt/odoo/odoo12-venv/bin/python3 /opt/odoo/odoo12/odoo-bin -c /etc/odoo.conf`
 
 If there are no errors you can enable the Odoo service to start on boot with the command:
 
-systemctl enable odoo12
+`systemctl enable odoo12`
 
 For more information about the messages logged by the Odoo service you can check:
 
-journalctl -u odoo12
+`journalctl -u odoo12`
 
 ## 9\. Deactivate “selinux”
 ========================
@@ -267,82 +267,82 @@ If your server will keep running with enforced selinux, you have to configure se
 
 Otherwise you can deactivate selinux (we strongly recommend, to keep selinux in permissive mode running, then to completely disable it. If you facing connectivity problems or other issues, you can still disable selinux for debugging purposes).
 
-nano etc/selinux/config
+`nano etc/selinux/config`
 
-\# This file controls the state of SELinux on the system.
+`\# This file controls the state of SELinux on the system.`
 
-\# SELINUX= can take one of these three values:
+`\# SELINUX= can take one of these three values:`
 
-\#     enforcing - SELinux security policy is enforced.
+`\#     enforcing - SELinux security policy is enforced.`
 
-\#     permissive - SELinux prints warnings instead of enforcing.
+`\#     permissive - SELinux prints warnings instead of enforcing.`
 
-\#     disabled - No SELinux policy is loaded.
+`\#     disabled - No SELinux policy is loaded.`
 
-SELINUX=permissive
+`SELINUX=permissive`
 
-\# SELINUXTYPE= can take one of three two values:
+`\# SELINUXTYPE= can take one of three two values:`
 
-\#     targeted - Targeted processes are protected,
+`\#     targeted - Targeted processes are protected,`
 
-\#     minimum - Modification of targeted policy. Only selected processes are pr$
+`\#     minimum - Modification of targeted policy. Only selected processes are pr$`
 
-\#     mls - Multi Level Security protection.
+`\#     mls - Multi Level Security protection.`
 
-SELINUXTYPE=targeted
+`SELINUXTYPE=targeted`
 
 ## 10\. Create firewall rule
 =========================
 
 Open a specific port:
 
-firewall-cmd --permanent --add-port=8069/tcp
+`firewall-cmd --permanent --add-port=8069/tcp`
 
 Reload the firewall to apply our changes:
 
-firewall-cmd –reload
+`firewall-cmd –reload`
 
 Check the status:
 
-firewall-cmd --list-ports
+`firewall-cmd --list-ports`
 
 Output:
 
-8069/tcp
+`8069/tcp`
 
 \*\*\*\*\*\* Additional Information (out of scope) \*\*\*\*\*\*
 
 Open Predefined Service
 
-\[root@centos7 ~\]# firewall-cmd --permanent --add-service=http
+`\[root@centos7 ~\]# firewall-cmd --permanent --add-service=http`
 
-success
+`success`
 
-\[root@centos7 ~\]# firewall-cmd --reload
+`\[root@centos7 ~\]# firewall-cmd --reload`
 
-success
+`success`
 
 Check the allowed services:
 
-\[root@centos7 ~\]# firewall-cmd --list-services
+`\[root@centos7 ~\]# firewall-cmd --list-services`
 
-dhcpv6-client http ssh
+`dhcpv6-client http ssh`
 
 This is a predefined service and can be found as an XML file in the /usr/lib/firewalld/services/ directory. Here’s what the http service we just used looks like.
 
-\[root@centos7 ~\]# cat /usr/lib/firewalld/services/http.xml
+`\[root@centos7 ~\]# cat /usr/lib/firewalld/services/http.xml`
 
-<?xml version="1.0" encoding="utf-8"?>
+`<?xml version="1.0" encoding="utf-8"?>`
 
-<service>
+`<service>`
 
-  <short>WWW (HTTP)</short>
+  `<short>WWW (HTTP)</short>`
 
-  <description>HTTP is the protocol used to serve Web pages. If you plan to make your Web server publicly available, enable this option. This option is not required for viewing pages locally or developing Web pages.</description>
+  `<description>HTTP is the protocol used to serve Web pages. If you plan to make your Web server publicly available, enable this option. This option is not required for viewing pages locally or developing Web pages.</description>`
 
-  <port protocol="tcp" port="80"/>
+  `<port protocol="tcp" port="80"/>`
 
-</service>
+`</service>`
 
 \*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*
 
@@ -358,7 +358,7 @@ If that the installation has been successfully completed, you should be able to 
 
 ### 12.1 Add the module directly on the server with Git
 
-git clone …..
+`git clone …..`
 
 ### 12.2 Copy the files to the server with sshfs
 
@@ -366,30 +366,30 @@ If you working on a Linux workstation, you can use sshfs to copy the WeChat Modu
 
 First install sshfs. If you use ubuntu/debian:
 
-sudo apt-get install sshfs
+`sudo apt-get install sshfs`
 
 or, if you use centos/rhel:
 
-sudo yum install fuse-sshfs
+`sudo yum install fuse-sshfs`
 
 Create an empty dir on your workstation:
 
-mkdir /home/user/testdir
+`mkdir /home/user/testdir`
 
 "link" or "mount" the two directories
 
-sshfs user@server.com:/remote/dir /home/user/testdir
+`sshfs user@server.com:/remote/dir /home/user/testdir`
 
 open your file explorer and copy the new module to your server
 
 don’t forget to "unlink" the directory when you are done:
 
-fusermount -u /home/user/testdir
+`fusermount -u /home/user/testdir`
 
 For more information about sshfs, click here, [linuxjournal.com](http://www.linuxjournal.com/article/8904)
 
 ## 13\. Change the new module
 
-chown -R odoo:odoo ./oejia\_wx
+`chown -R odoo:odoo ./oejia\_wx`
 
 TODO: Check the access rights are set correctly
